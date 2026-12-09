@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="logo-rhino.png">
+<title>Treinamento Funil Padrão</title>
+<meta name="claude:search" content="Plataforma de treinamento de vendedores sobre o Funil Padrão da Rhino Máquinas. Mostra o funil como um quadro de cartões no estilo do CRM, com oito etapas clicáveis que abrem uma tela de material explicativo: o que é, o que fazer, boas práticas, campos obrigatórios, critério para avançar, prazo e saídas. Inclui perguntas de qualificação, regras gerais, erros comuns e um teste rápido. Também chamado de guia do funil de vendas, manual do pipeline ou playbook comercial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE everyday learning, confident and clean, a sales team's training room
+   IDEA the CRM card board itself: each column a stage, each card the lesson, opened like a deal
+   PICTURE the full Funil Padrão board, 6 main columns + 2 exit columns, clickable
+   COLOUR white ground, deep Rhino green #0b3d24, verde bandeira #009c3b, amarelo #ffd400 accent
+   TYPE Barlow Condensed for titles and stage names + Barlow for text
+   LAYOUT laptop: title band, board full width; stage page: green hero, two columns of panels; phone: one column, board scrolls sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1a12);--soft:light-dark(#f1f5f1,#11261a);--card:light-dark(#ffffff,#152e20);--ink:light-dark(#0f2418,#ecf3ee);--mut:light-dark(#4f6357,#a2b8aa);--line:light-dark(#dbe4dd,#24412f);--deep:#0b3d24;--green:light-dark(#009c3b,#38c76d);--yel:#ffd400;--red:light-dark(#c4302b,#ff8a7f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw);padding-right:max(16px,4vw)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#fff;border-bottom:5px solid var(--yel);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding-block:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none;color:#0f2418}
+.logo img{height:34px;width:auto;display:block}
+.logo span{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:18px;color:#4f6357;border-left:1px solid #dbe4dd;padding-left:14px;line-height:1.1}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{text-decoration:none;color:#0f2418;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{background:#f1f5f1}
+.nav a[aria-current=page]{background:#0b3d24;color:#fff}
+@media(max-width:600px){.logo span{display:none}.logo img{height:28px}.nav a{padding:8px 10px;font-size:14px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Início do treinamento"><img alt="Rhino CNC" src="data:image/png;base64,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"><span>Treinamento<br>Funil Padrão</span></a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#inicio" data-nav="inicio">Funil</a>
+      <a href="#perguntas" data-nav="perguntas">Perguntas</a>
+      <a href="#regras" data-nav="regras">Regras</a>
+      <a href="#teste" data-nav="teste">Teste rápido</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<style>
+.hero{background:var(--deep);color:#fff;padding-block:clamp(28px,4vw,52px) clamp(24px,3vw,40px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.hero p{color:#cfe2d6;font-size:17px;max-width:62ch;margin-top:12px}
+.gold{background:var(--yel);color:#0b3d24;border-radius:12px;padding:18px 20px}
+.gold b{font-family:"Barlow Condensed",sans-serif;font-size:22px;display:block;line-height:1.1;margin-bottom:4px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+
+.boardband{background:var(--soft);padding-block:28px 36px}
+.boardhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;margin-bottom:14px}
+.boardhead h2{font-size:clamp(26px,3vw,34px)}
+.boardhead p{color:var(--mut);font-size:15px}
+.board{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity}
+.col{flex:0 0 238px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;text-align:left;cursor:pointer;padding:0;transition:transform .18s,box-shadow .18s}
+.col:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(11,61,36,.14)}
+.col.exit{border-style:dashed;background:transparent}
+.colh{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.colh h3{font-size:20px;font-weight:700}
+.num{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:15px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;flex:none}
+.col.win .num{background:var(--yel);color:#0b3d24}
+.col.exit .num{background:var(--mut)}
+.colb{padding:10px;display:grid;gap:8px;flex:1;align-content:start}
+.dcard{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.4}
+.col.exit .dcard{background:var(--card)}
+.dcard small{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:3px}
+.dcard small i{width:9px;height:9px;border-radius:2px;background:var(--green);display:inline-block}
+.dcard.go small i{background:var(--yel)}
+.colf{margin:0 10px 10px;padding:10px 12px;border-radius:8px;background:var(--deep);color:#fff;font-weight:600;font-size:14px;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.col.exit .colf{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.sep{flex:0 0 auto;display:flex;align-items:center;writing-mode:vertical-rl;transform:rotate(180deg);font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:15px;color:var(--mut);padding:0 2px;border-right:2px dashed var(--line)}
+.boardnav{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.btn{min-height:44px;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--green)}
+.btn.pri{background:var(--yel);border-color:var(--yel);color:#0b3d24}
+
+.flow{padding-block:clamp(28px,4vw,52px)}
+.flow .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:start}
+.flow h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}
+.flow p{color:var(--mut)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td a{font-weight:700;text-decoration:none;color:var(--green)}
+td.t{white-space:nowrap;font-weight:600}
+@media(max-width:820px){.flow .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px;font-weight:600}}
+</style>
+
+<style>
+.shero{background:var(--deep);color:#fff;padding-block:22px 30px}
+.steps{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px}
+.steps a{flex:1 0 auto;min-width:44px;text-decoration:none;color:#a9c7b4;font-size:13px;font-weight:600;border-top:4px solid #2b5a40;padding-top:7px;padding-right:8px;white-space:nowrap}
+.steps a.done{border-color:var(--green);color:#e2efe7}
+.steps a.on{border-color:var(--yel);color:#fff}
+.steps a.out{border-top-style:dashed}
+.shead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 22px;align-items:center}
+.big{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(64px,9vw,104px);line-height:.85;color:var(--yel)}
+.shead h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.shead p{color:#cfe2d6;font-size:17px;margin-top:8px;max-width:65ch}
+.chips{display:flex;flex-direction:column;gap:8px}
+.chip{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;min-width:170px}
+.chip small{display:block;color:#a9c7b4;font-size:13px;font-weight:600}
+.chip b{font-size:17px;white-space:nowrap}
+.chip.y{background:var(--yel);color:#0b3d24}.chip.y small{color:#4b5a1a}
+@media(max-width:760px){.shead{grid-template-columns:auto minmax(0,1fr)}.chips{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.chip{flex:1 1 160px}}
+
+.sbody{padding-block:28px 40px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.pan{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.pan+.pan{margin-top:18px}
+.pan h2{font-size:24px;margin-bottom:12px}
+.pan.adv{background:color-mix(in srgb,var(--yel) 22%,var(--card));border-color:color-mix(in srgb,var(--yel) 60%,var(--line))}
+.pan.bp{background:color-mix(in srgb,var(--green) 9%,var(--card));border-color:color-mix(in srgb,var(--green) 40%,var(--line))}
+.pan.bp h2{color:var(--green)}
+.bp .chk li::before{content:"✓";border:0;background:var(--green);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;border-radius:50%}
+.pan.warn{border-color:color-mix(in srgb,var(--red) 45%,var(--line))}
+.pan.warn h2{color:var(--red)}
+.chk{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.chk li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
+.chk li::before{content:"";width:18px;height:18px;margin-top:3px;border-radius:5px;border:2px solid var(--green);background:linear-gradient(var(--green),var(--green)) center/8px 8px no-repeat}
+.warn .chk li::before{border-color:var(--red);background:none;border-radius:50%}
+.fields{display:flex;flex-wrap:wrap;gap:8px}
+.fields span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:15px;font-weight:600}
+.exits{display:flex;flex-wrap:wrap;gap:8px}
+.exits a{text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.exits a:hover{border-color:var(--green)}
+.ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.note{color:var(--mut);font-size:15px;margin-top:10px}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+
+.page{padding-block:clamp(28px,4vw,48px)}
+.page h1{font-size:clamp(34px,5vw,48px);margin-bottom:10px}
+.lead{color:var(--mut);font-size:17px;max-width:70ch;margin-bottom:24px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.qz{max-width:760px}
+.qbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:18px}
+.qbar i{display:block;height:100%;background:var(--green);transition:width .3s}
+.opt{display:block;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-top:10px;cursor:pointer;font-size:16px;min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--green)}
+.opt.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,var(--card))}
+.opt.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--soft)}
+.score{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:72px;line-height:1;color:var(--green)}
+footer{border-top:1px solid var(--line);padding-block:20px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
+</style>
+
+<footer><div class="wrap"><span>Rhino Máquinas · Método de Vendas, Funil Padrão</span><span>Material baseado no guia de 7 de dezembro de 2026</span></div></footer>
+
+<script>
+{
+const S=[
+ {bp:["Responda rápido: a velocidade do primeiro contato é o que mais aumenta a chance de conversa.", "Na primeira mensagem, diga seu nome, cite a Rhino e de onde veio o interesse do cliente.", "Alterne ligação e WhatsApp em horários diferentes até conseguir resposta.", "Registre cada tentativa no CRM, mesmo as sem resposta."],id:1,n:"Sem contato",tag:"Lead novo",prazo:"2 horas úteis + 24 horas úteis",curto:"Lead chegou, ninguém falou com ele ainda.",
+  que:"Lead que acabou de chegar (site, anúncio, feira, influenciador, robô) e ainda não conversou com ninguém.",
+  fazer:["Ligar ou mandar WhatsApp em até 2 horas úteis + 24 horas úteis. Quanto antes, maior a chance.","Se não atender, tentar de novo no mesmo dia em outro horário."],
+  campos:[],camposTxt:"Nenhum (lead novo).",
+  avanca:"O cliente atendeu ou respondeu a mensagem: primeiro contato realizado (ligação ou WhatsApp respondido).",prox:2,
+  saidas:[2],erros:["Deixar lead em Sem contato por mais de 24 horas."]},
+ {bp:["Faça uma conversa, não um interrogatório: pergunte e anote as respostas na hora.", "Confirme o setor e o uso da máquina antes de falar de modelo ou preço.", "Fornecedor, curioso ou pós-venda: desqualifique logo, com a justificativa.", "Antes de encerrar o contato, deixe a próxima tarefa agendada com data."],id:2,n:"Em qualificação",tag:"Coletando dados",prazo:"3 dias",curto:"Primeiro contato feito, coletando dados básicos.",
+  que:"Já existe conversa; o vendedor está coletando os dados básicos.",
+  fazer:["Conversar e anotar no CRM as respostas das perguntas básicas de qualificação.","Confirmar se o cliente tem uma necessidade real de máquina (quer máquina, para quê).","Se não é cliente potencial (fornecedor, curioso, pós-venda), mover para Desqualificado, sempre com a justificativa."],
+  campos:["Nome do contato","Telefone","Setor de atuação","Fonte do lead"],camposTxt:"Setor: marcenaria, comunicação visual, gráfica ou outro.",
+  avanca:"Os 4 campos estão preenchidos e o cliente confirmou que tem uma necessidade real de máquina (sabe para que vai usar).",prox:3,
+  saidas:[3,7,8],saidaTxt:"Daqui o negócio só pode ir para Em andamento, Interesse futuro ou Desqualificado.",perg:"q",erros:[]},
+ {bp:["Ouça mais do que fala: entenda produção, volume, chapas e materiais antes de indicar o modelo.", "Descubra quem mais participa da decisão e traga essas pessoas para a conversa.", "Mostre a máquina trabalhando: vídeos, catálogo, visita ou demonstração.", "Fale de forma de pagamento cedo para não ter surpresa na proposta."],id:3,n:"Em andamento",tag:"Montando a solução",prazo:"7 dias",curto:"Lead qualificado, necessidade entendida.",
+  que:"Lead qualificado. O vendedor entende o negócio do cliente e está montando a solução.",
+  regra:"Só entra aqui quem tem nome, telefone, setor e fonte do lead preenchidos. Sem isso, volta para Em qualificação.",
+  fazer:["Entender o que o cliente produz, volume, tamanho de chapa e materiais.","Definir o modelo e a configuração da máquina.","Entender como pretende pagar (à vista, financiamento, cartão BNDES).","Enviar vídeos, catálogo ou agendar visita/demonstração."],
+  campos:["Campos da qualificação","Máquina de interesse"],
+  avanca:"A configuração está definida, o cliente pediu proposta e a proposta formal foi enviada.",prox:4,
+  saidas:[4,7,8],perg:"a",erros:[]},
+ {bp:["Envie a proposta por e-mail e avise pelo WhatsApp que ela chegou.", "Apresente a proposta em uma ligação, em vez de só enviar o arquivo.", "Anote no CRM cada objeção do cliente e como você respondeu.", "Combine com o cliente a data do próximo contato."],id:4,n:"Proposta enviada",tag:"Proposta formal",prazo:"7 dias",curto:"Cliente recebeu proposta formal.",
+  que:"O cliente recebeu uma proposta formal com produto e valor.",
+  fazer:["Confirmar em até 24 horas que o cliente recebeu e entendeu a proposta.","Tirar dúvidas e responder objeções (preço, prazo, assistência)."],
+  campos:["Produto (máquina e configuração) e valor","E-mail do lead"],
+  avanca:"Cliente decidiu pela compra e você solicitou dados para contrato.",prox:5,
+  saidas:[5,7,8],erros:["Mover para Proposta enviada sem preencher produto/valor e e-mail."]},
+ {bp:["Peça todos os dados do contrato de uma vez, em uma lista clara.", "Acompanhe o financiamento junto com o cliente e avise a cada avanço.", "Confirme prazo de entrega e instalação por escrito.", "Só considere a venda feita com pedido assinado e entrada paga ou financiamento aprovado."],id:5,n:"Em fechamento",tag:"Negociando condições",prazo:"15 dias",curto:"Cliente aceitou a proposta e está negociando condições finais.",
+  que:"Cliente decidiu comprar e está com solicitação de contrato.",
+  fazer:["Enviar pedido/contrato para assinatura.","Acompanhar aprovação de financiamento ou pagamento.","Combinar prazo de entrega e instalação."],
+  campos:[],camposTxt:"Nenhum item: nesta etapa todos os campos já estarão preenchidos.",
+  avanca:"Pedido assinado e entrada paga ou financiamento aprovado.",prox:6,
+  saidas:[6,7,8],erros:["Marcar como vendida antes do pedido assinado e do pagamento/financiamento confirmado."]},
+ {bp:["Agradeça a compra e apresente o cliente à equipe de entrega técnica.", "Peça indicação enquanto a experiência da compra está recente.", "Deixe agendada a tarefa futura de novo contato no CRM.", "Confira se o negócio foi marcado como ganho."],id:6,n:"Máquina vendida",tag:"Ganho",prazo:"Etapa final",curto:"Pedido fechado e pago (ou financiamento aprovado).",win:1,
+  que:"Venda concluída. Marque o negócio como ganho.",
+  fazer:["Marcar o negócio como ganho no CRM.","Passar o cliente para entrega técnica e pós-venda.","Pedir indicação."],
+  campos:["Adicionar tarefa futura de novo contato"],
+  avanca:"Etapa final: marcar como ganho.",saidas:[],erros:["Marcar como vendida antes do pedido assinado e do pagamento/financiamento confirmado."]},
+ {bp:["Registre o motivo da espera com as palavras do cliente.", "Mantenha contato com conteúdo útil (vídeos, novidades, condições), sem pressionar.", "Na data combinada, retome lembrando o que o cliente disse da última vez.", "Não use esta etapa para quem não responde: esse vai para Desqualificado."],id:7,n:"Interesse futuro",tag:"Quer, mas não agora",prazo:"Retorno na data combinada",curto:"Quer comprar, mas não agora.",exit:1,
+  que:"Cliente qualificado que quer a máquina, mas não agora (obra, caixa, mudança de galpão, espera de crédito).",
+  fazer:["Criar tarefa de retorno no CRM para a data combinada.","Manter contato com conteúdo (vídeos, novidades, condições)."],
+  campos:["Data prevista de compra","Motivo da espera"],camposTxt:"Preenchimento sugerido.",
+  avanca:"Tarefa de retorno agendada. Volta para Em andamento quando o cliente retomar a conversa de compra.",prox:3,
+  sinais:["“Só ano que vem”","“Estou montando o galpão”","“Esperando crédito sair”"],
+  saidas:[3],erros:["Usar Interesse futuro para cliente que simplesmente não responde. Esse vai para Desqualificado, com a justificativa Sem retorno."]},
+ {bp:["Escolha a justificativa que mostra o motivo real da perda.", "Encerre com cordialidade e deixe a porta aberta para o cliente voltar.", "Escreva uma anotação curta e objetiva explicando a perda.", "Se o cliente voltar, reabra o negócio na etapa em que ele estava."],id:8,n:"Desqualificado",tag:"Justificativa obrigatória",prazo:"Etapa final",curto:"Negócio encerrado, sempre com uma justificativa.",exit:1,
+  que:"Negócio encerrado porque o lead não tem chance de compra. Só entra aqui com justificativa preenchida: sem justificativa, o negócio não pode ser desqualificado.",
+  fazer:["Marcar o negócio como perdido e escolher a justificativa como motivo de perda no CRM, com uma anotação curta explicando.","No caso de Sem retorno, enviar antes uma última mensagem de encerramento: “vou encerrar seu atendimento, se quiser retomar é só me chamar”."],
+  campos:["Justificativa (obrigatória)"],
+  avanca:"Etapa final: marcar como perdido com a justificativa. Se o cliente retomar o contato, reabra o negócio na etapa em que ele estava.",
+  saidas:[],erros:["Mover para Desqualificado sem preencher a justificativa."]}
+];
+const JUST=[["Sem retorno","6 tentativas em 15 dias, alternando ligação e WhatsApp em horários diferentes, todas registradas no CRM, sem resposta."],["Não é cliente potencial","Fornecedor, curioso, estudante, cliente de pós-venda/assistência."],["Fora do perfil","Setor ou necessidade que nossas máquinas não atendem."],["Sem condição de compra","Sem orçamento e sem acesso a financiamento."],["Comprou de concorrente","Fechou com outra empresa."],["Dados inválidos","Telefone errado, inexistente ou negócio duplicado."]];
+const PQ=["Qual o nome da empresa e o seu nome?","Em qual setor você trabalha? (marcenaria, móveis planejados, comunicação visual, gráfica)","Você está procurando uma máquina para comprar? Para que vai usar?"];
+const PA=["Hoje você corta como? (manual, seccionadora, terceiriza)","Qual o volume de trabalho por mês? (chapas ou projetos)","Quais materiais e tamanhos de chapa usa? (MDF, ACM, acrílico)","Precisa de trocador automático de ferramentas? Quantas ferramentas?","Tem espaço e energia elétrica adequados para a máquina?","Como pretende pagar? (à vista, financiamento, cartão BNDES)","Para quando precisa da máquina funcionando?","Quem mais participa da decisão de compra?"];
+const QUENTE=["Já sabe o tamanho da máquina","Tem prazo definido","Já pesquisou preço","Pediu financiamento"];
+const REGRAS=[["Atualize o CRM no mesmo dia.","Toda ligação, mensagem ou proposta vira anotação no negócio."],["Todo negócio aberto tem uma próxima tarefa com data.","Negócio sem tarefa é negócio esquecido."],["Não pule etapas.","Se o cliente já chegou pedindo proposta, passe por Em qualificação e Em andamento preenchendo os campos, mesmo que no mesmo dia."],["Respeite os prazos máximos.","Negócio parado além do prazo da etapa deve ser retomado ou movido para Interesse futuro ou Desqualificado."],["Ao desqualificar, a justificativa é obrigatória.","Isso mostra onde o funil precisa melhorar."]];
+const ERROS=["Mover para Proposta enviada sem preencher produto/valor e e-mail.","Deixar lead em Sem contato por mais de 24 horas.","Usar Interesse futuro para cliente que simplesmente não responde (esse vai para Desqualificado, com a justificativa Sem retorno).","Mover para Desqualificado sem preencher a justificativa.","Marcar como vendida antes do pedido assinado e do pagamento/financiamento confirmado."];
+const QZ=[
+ {q:"O cliente respondeu o WhatsApp pela primeira vez. Para qual etapa o negócio vai?",o:["Em andamento","Em qualificação","Proposta enviada"],c:1,e:"Sem contato passa para Em qualificação quando o cliente atendeu ou respondeu a mensagem."},
+ {q:"Quais campos precisam estar preenchidos para sair de Em qualificação?",o:["Nome, telefone, setor de atuação e fonte do lead","Produto, valor e e-mail","Forma de pagamento e previsão de fechamento"],c:0,e:"Os 4 campos da qualificação, mais a necessidade confirmada (quer máquina, para quê)."},
+ {q:"De Em qualificação, para quais etapas o negócio pode ir?",o:["Qualquer etapa do funil","Proposta enviada ou Em fechamento","Em andamento, Interesse futuro ou Desqualificado"],c:2,e:"São as únicas saídas permitidas de Em qualificação."},
+ {q:"O cliente parou de responder. Qual é o destino correto?",o:["Interesse futuro","Desqualificado com a justificativa Sem retorno, após 6 tentativas em 15 dias","Deixar parado na etapa atual"],c:1,e:"Interesse futuro não é para quem não responde. Antes, envie a mensagem de encerramento."},
+ {q:"Quando o negócio pode ser marcado como Máquina vendida?",o:["Quando o cliente aceita a proposta","Quando o contrato é enviado","Com pedido assinado e entrada paga ou financiamento aprovado"],c:2,e:"Marcar como vendida antes disso é um dos erros comuns."},
+ {q:"O cliente já chegou pedindo proposta. O que fazer?",o:["Passar por Em qualificação e Em andamento preenchendo os campos, mesmo que no mesmo dia","Ir direto para Proposta enviada","Criar o negócio já em Em fechamento"],c:0,e:"Regra geral: não pule etapas."},
+ {q:"Qual o prazo máximo sugerido para Em fechamento?",o:["3 dias","7 dias","15 dias"],c:2,e:"Em qualificação: 3 dias. Em andamento e Proposta enviada: 7 dias. Em fechamento: 15 dias."}
+];
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const st=i=>S[i-1];
+const li=a=>a.map(x=>`<li>${x}</li>`).join("");
+const sid=i=>`etapa-${i}`;
+
+function home(){
+ const card=s=>`<button class="col${s.exit?" exit":""}${s.win?" win":""}" data-go="${sid(s.id)}" aria-label="Abrir material da etapa ${s.id}, ${s.n}">
+  <div class="colh"><h3>${s.n}</h3><span class="num">${s.id}</span></div>
+  <div class="colb"><div class="dcard"><small><i></i>${s.tag}</small>${s.curto}</div>
+  <div class="dcard"><small><i></i>Prazo máximo</small><b>${s.prazo}</b></div>
+  <div class="dcard go"><small><i></i>Para avançar</small>${s.avanca.length>110?s.avanca.slice(0,s.avanca.lastIndexOf(" ",105))+"…":s.avanca}</div></div>
+  <span class="colf">Abrir material <span aria-hidden="true">→</span></span></button>`;
+ const rows=S.map(s=>`<tr><td><a href="#${sid(s.id)}">${s.id}. ${s.n}</a></td><td>${s.campos.length?s.campos.join(", "):s.camposTxt}</td><td>${s.avanca}</td><td class="t">${s.prazo}</td></tr>`).join("");
+ return `<section class="hero"><div class="wrap"><div><h1>Método de Vendas: o Funil Padrão</h1><p>Todo negócio do Funil Padrão percorre 8 etapas e só avança quando cumpre o critério da etapa atual. Clique em uma coluna do quadro para abrir o material da etapa.</p></div>
+ <div class="gold"><b>Regra de ouro</b>A etapa mostra o que já aconteceu com o cliente, não o que você espera que aconteça. Se o critério não foi cumprido, o negócio fica onde está.</div></div></section>
+ <section class="boardband"><div class="wrap"><div class="boardhead"><h2>O quadro do funil</h2><p>6 etapas principais e 2 saídas, como no CRM</p></div>
+ <div class="board" id="board">${S.slice(0,6).map(card).join("")}<div class="sep">Etapas de saída</div>${S.slice(6).map(card).join("")}</div>
+ <div class="boardnav"><button class="btn" id="bl" aria-label="Rolar quadro para a esquerda">←</button><button class="btn" id="br" aria-label="Rolar quadro para a direita">→</button></div></div></section>
+ <section class="flow"><div class="wrap"><div><h2>Como o lead anda no funil</h2><p>O caminho principal vai de 1 a 6, uma etapa por vez. O negócio pode sair das etapas 2 a 5 para Interesse futuro, que guarda o lead para retomar depois, ou para Desqualificado, que encerra o negócio e exige justificativa. Se o cliente retomar, ele volta para a etapa em que estava.</p>
+ <p style="margin-top:14px">Consulte este guia sempre que tiver dúvida sobre onde colocar um lead.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn pri" href="#etapa-1">Começar pela etapa 1 →</a><a class="btn" href="#teste">Fazer o teste rápido</a></div></div>
+ <div><h2 style="font-size:24px">Resumo rápido: a cola do funil</h2><div class="tbl"><table class="stack"><thead><tr><th>Etapa</th><th>Campos obrigatórios no CRM</th><th>Para avançar, precisa ter…</th><th>Prazo máximo</th></tr></thead><tbody>${rows}</tbody></table></div></div></div></section>`;
+}
+
+function stage(i){
+ const s=st(i);
+ const steps=S.map(x=>`<a href="#${sid(x.id)}" class="${x.id===i?"on":x.id<i&&!s.exit?"done":""}${x.exit?" out":""}">${x.id}. ${x.n}</a>`).join("");
+ const ex=s.saidas.length?`<div class="pan"><h2>Para onde pode ir</h2>${s.saidaTxt?`<p class="note" style="margin:-4px 0 12px">${s.saidaTxt}</p>`:""}<div class="exits">${s.saidas.map(k=>`<a href="#${sid(k)}"><span class="num" style="width:24px;height:24px;font-size:13px${st(k).exit?";background:var(--mut)":""}">${k}</span>${st(k).n}</a>`).join("")}</div></div>`:"";
+ let extra="";
+ if(s.perg==="q")extra+=`<div class="pan"><h2>Perguntas para qualificar (o básico)</h2><ol class="ol">${li(PQ)}</ol><p class="note">Não precisa ser um interrogatório: converse e anote as respostas no CRM.</p></div>`;
+ if(s.perg==="a")extra+=`<div class="pan"><h2>Perguntas para entender o negócio</h2><ol class="ol">${li(PA)}</ol><p class="note">Sinais de lead quente: ${QUENTE.join(", ").toLowerCase()}.</p></div>`;
+ if(s.sinais)extra+=`<div class="pan"><h2>Sinais de Interesse futuro</h2><div class="fields">${s.sinais.map(x=>`<span>${x}</span>`).join("")}</div></div>`;
+ if(i===8)extra+=`<div class="pan"><h2>Justificativas aceitas (escolha uma)</h2><div class="tbl"><table class="stack"><thead><tr><th>Justificativa</th><th>Quando usar</th></tr></thead><tbody>${JUST.map(j=>`<tr><td><b>${j[0]}</b></td><td>${j[1]}</td></tr>`).join("")}</tbody></table></div></div>`;
+ const er=s.erros.length?`<div class="pan warn"><h2>Erro comum nesta etapa</h2><ul class="chk">${li(s.erros)}</ul></div>`:"";
+ const prev=i>1?`<a class="btn" href="#${sid(i-1)}">← ${i-1}. ${st(i-1).n}</a>`:`<a class="btn" href="#inicio">← Voltar ao quadro</a>`;
+ const next=i<8?`<a class="btn pri" href="#${sid(i+1)}">${i+1}. ${st(i+1).n} →</a>`:`<a class="btn pri" href="#teste">Fazer o teste rápido →</a>`;
+ return `<section class="shero"><div class="wrap"><nav class="steps" aria-label="Etapas do funil">${steps}</nav>
+ <div class="shead"><div class="big" aria-hidden="true">${i}</div><div><h1>${s.n}</h1><p>${s.que}</p></div>
+ <div class="chips"><div class="chip y"><small>Prazo máximo sugerido</small><b>${s.prazo}</b></div><div class="chip"><small>${s.exit?"Etapa de saída":s.win?"Fim do caminho":"Caminho principal"}</small><b>${s.exit?"Fora do fluxo principal":"Etapa "+i+" de 6"}</b></div></div></div></div></section>
+ <section class="sbody"><div class="wrap"><div class="grid2"><div>
+ ${s.regra?`<div class="pan adv"><h2>Regra de entrada</h2><p>${s.regra}</p></div>`:""}
+ <div class="pan"><h2>O que fazer</h2><ul class="chk">${li(s.fazer)}</ul></div><div class="pan bp"><h2>Boas práticas</h2><ul class="chk">${li(s.bp)}</ul></div>${extra}</div>
+ <div><div class="pan adv"><h2>${s.exit||s.win?"Critério":"Passa para a próxima etapa quando"}</h2><p>${s.avanca}</p></div>
+ <div class="pan"><h2>Obrigatório preencher no CRM</h2>${s.campos.length?`<div class="fields">${s.campos.map(c=>`<span>${c}</span>`).join("")}</div>`:""}${s.camposTxt?`<p class="note">${s.camposTxt}</p>`:""}</div>
+ ${ex}${er}</div></div><div class="pager">${prev}${next}</div></div></section>`;
+}
+
+function perguntas(){
+ return `<section class="page"><div class="wrap"><h1>Perguntas para qualificar o lead</h1><p class="lead">Use estas perguntas na conversa de Em qualificação e Em andamento. Não precisa ser um interrogatório: converse e anote as respostas no CRM.</p>
+ <div class="cols"><div class="pan"><h2>Em qualificação: o básico</h2><ol class="ol">${li(PQ)}</ol><p class="note"><a href="#etapa-2">Abrir etapa 2 →</a></p></div>
+ <div class="pan"><h2>Em andamento: entender o negócio</h2><ol class="ol">${li(PA)}</ol><p class="note"><a href="#etapa-3">Abrir etapa 3 →</a></p></div>
+ <div class="pan adv"><h2>Sinais de lead quente</h2><ul class="chk">${li(QUENTE)}</ul></div>
+ <div class="pan"><h2>Sinais de Interesse futuro</h2><div class="fields">${st(7).sinais.map(x=>`<span>${x}</span>`).join("")}</div><p class="note"><a href="#etapa-7">Abrir etapa 7 →</a></p></div></div></div></section>`;
+}
+
+function regras(){
+ return `<section class="page"><div class="wrap"><h1>Regras gerais e erros comuns</h1><p class="lead">Valem para todas as etapas do Funil Padrão.</p>
+ <div class="cols"><div class="pan"><h2>Regras gerais</h2><ul class="chk">${REGRAS.map(r=>`<li><span><b>${r[0]}</b> ${r[1]}</span></li>`).join("")}</ul></div>
+ <div class="pan warn"><h2>Erros comuns a evitar</h2><ul class="chk">${li(ERROS)}</ul></div></div>
+ <div class="pan" style="margin-top:18px"><h2>Justificativas de desqualificação</h2><div class="tbl"><table class="stack"><thead><tr><th>Justificativa</th><th>Quando usar</th></tr></thead><tbody>${JUST.map(j=>`<tr><td><b>${j[0]}</b></td><td>${j[1]}</td></tr>`).join("")}</tbody></table></div></div></div></section>`;
+}
+
+let qi=0,qs=0,qa=false;
+function teste(){
+ if(qi>=QZ.length){const p=Math.round(qs/QZ.length*100);return `<section class="page"><div class="wrap qz"><h1>Resultado do teste</h1><div class="score">${qs}/${QZ.length}</div><p class="lead" style="margin-top:10px">${p>=85?"Muito bem! Você domina o Funil Padrão.":p>=60?"Bom resultado. Revise as etapas em que errou.":"Vale revisar o material das etapas antes de refazer."}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" id="qr">Refazer o teste</button><a class="btn" href="#inicio">Voltar ao quadro</a></div></div></section>`;}
+ const q=QZ[qi];
+ return `<section class="page"><div class="wrap qz"><h1>Teste rápido</h1><p class="lead">Pergunta ${qi+1} de ${QZ.length} · ${qs} ${qs===1?"acerto":"acertos"} até agora</p><div class="qbar"><i style="width:${qi/QZ.length*100}%"></i></div>
+ <div class="pan"><h2>${q.q}</h2>${q.o.map((o,k)=>`<button class="opt" data-o="${k}">${o}</button>`).join("")}<div id="fb"></div></div></div></section>`;
+}
+
+function render(){
+ const h=(location.hash||"#inicio").slice(1);
+ const m=h.match(/^etapa-([1-8])$/);
+ app.innerHTML=m?stage(+m[1]):h==="perguntas"?perguntas():h==="regras"?regras():h==="teste"?teste():home();
+ const key=m?"inicio":["perguntas","regras","teste"].includes(h)?h:"inicio";
+ document.querySelectorAll("[data-nav]").forEach(a=>{if(a.dataset.nav===key)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ document.title=m?`${st(+m[1]).n} · Funil Padrão`:"Treinamento Funil Padrão";
+}
+
+app.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");if(g){location.hash=g.dataset.go;return}
+ const b=$("#board");
+ if(e.target.closest("#bl"))b.scrollBy({left:-500,behavior:"smooth"});
+ if(e.target.closest("#br"))b.scrollBy({left:500,behavior:"smooth"});
+ if(e.target.closest("#qr")){qi=0;qs=0;qa=false;render();return}
+ const o=e.target.closest(".opt");
+ if(o&&!qa){qa=true;const q=QZ[qi],k=+o.dataset.o,ok=k===q.c;if(ok)qs++;
+  document.querySelectorAll(".opt").forEach((x,j)=>{x.disabled=true;if(j===q.c)x.classList.add("ok");else if(j===k)x.classList.add("no")});
+  $("#fb").innerHTML=`<div class="fb"><b>${ok?"Certo!":"Não é essa."}</b> ${q.e}</div><div style="margin-top:14px"><button class="btn pri" id="qn">${qi+1<QZ.length?"Próxima pergunta →":"Ver resultado"}</button></div>`;return}
+ if(e.target.closest("#qn")){qi++;qa=false;render();$("#app").scrollIntoView()}
+});
+window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0)});
+render();
+}
+</script>
+</body>
+</html>
