@@ -1,0 +1,35 @@
+TREINAMENTO FUNIL PADRÃO - RHINO MÁQUINAS
+==========================================
+
+Conteúdo da pasta
+- index.html       A plataforma completa (página única, logo já embutido).
+- logo-rhino.png   Logo usado como ícone da aba do navegador.
+
+A plataforma é um site estático: não precisa de banco de dados nem servidor
+especial. Basta hospedar os arquivos desta pasta.
+
+COMO COLOCAR ONLINE (escolha uma opção)
+
+1) Netlify Drop (mais rápido, gratuito)
+   - Acesse https://app.netlify.com/drop
+   - Arraste esta pasta inteira para a página.
+   - Em segundos você recebe um link público. Crie uma conta grátis para
+     manter o site no ar e trocar o nome do endereço.
+
+2) Hospedagem do site da Rhino (Hostinger, Locaweb, HostGator, cPanel etc.)
+   - No gerenciador de arquivos (ou via FTP), crie a pasta
+     public_html/treinamento
+   - Envie index.html e logo-rhino.png para essa pasta.
+   - O endereço fica: https://www.rhinomaquinas.com.br/treinamento
+
+3) GitHub Pages (gratuito)
+   - Crie um repositório, envie os dois arquivos e ative em
+     Settings > Pages > Branch: main / root.
+
+Observações
+- Precisa de internet para carregar as fontes (Google Fonts). Sem internet
+  a página funciona normalmente com uma fonte padrão.
+- Para abrir no computador sem hospedar, dê dois cliques em index.html.
+- Os links das etapas podem ser enviados direto para o vendedor, por exemplo:
+  .../treinamento/#etapa-4   (abre a etapa Proposta enviada)
+  .../treinamento/#teste     (abre o teste rápido)
