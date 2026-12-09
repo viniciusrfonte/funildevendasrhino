@@ -110,6 +110,8 @@ td.t{white-space:nowrap;font-weight:600}
 
 <style>
 .shero{background:var(--deep);color:#fff;padding-block:22px 30px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;margin-bottom:14px;border-radius:8px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-weight:600}
+.back:hover{background:rgba(255,255,255,.22)}
 .steps{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px}
 .steps a{flex:1 0 auto;min-width:44px;text-decoration:none;color:#a9c7b4;font-size:13px;font-weight:600;border-top:4px solid #2b5a40;padding-top:7px;padding-right:8px;white-space:nowrap}
 .steps a.done{border-color:var(--green);color:#e2efe7}
@@ -174,15 +176,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:w
 <script>
 {
 const S=[
- {bp:["Responda rápido: a velocidade do primeiro contato é o que mais aumenta a chance de conversa.", "Na primeira mensagem, diga seu nome, cite a Rhino e de onde veio o interesse do cliente.", "Alterne ligação e WhatsApp em horários diferentes até conseguir resposta.", "Registre cada tentativa no CRM, mesmo as sem resposta."],id:1,n:"Sem contato",tag:"Lead novo",prazo:"2 horas úteis + 24 horas úteis",curto:"Lead chegou, ninguém falou com ele ainda.",
+ {bp:["Responda rápido: a velocidade do primeiro contato é o que mais aumenta a chance de conversa.", "Na primeira mensagem, diga seu nome, cite a Rhino e de onde veio o interesse do cliente.", "Faça a primeira tentativa logo: as próximas seguem na etapa Em qualificação, a cada 4 horas.", "Registre cada tentativa no CRM, mesmo as sem resposta."],id:1,n:"Sem contato",tag:"Lead novo",prazo:"2 horas úteis",curto:"Lead chegou, ninguém falou com ele ainda.",
   que:"Lead que acabou de chegar (site, anúncio, feira, influenciador, robô) e ainda não conversou com ninguém.",
-  fazer:["Ligar ou mandar WhatsApp em até 2 horas úteis + 24 horas úteis. Quanto antes, maior a chance.","Se não atender, tentar de novo no mesmo dia em outro horário."],
+  fazer:["Ligar ou mandar WhatsApp em até 2 horas úteis. Quanto antes, maior a chance.","Registrar a tentativa no CRM e mover o negócio para Em qualificação, mesmo que o cliente não tenha respondido."],
   campos:[],camposTxt:"Nenhum (lead novo).",
-  avanca:"O cliente atendeu ou respondeu a mensagem: primeiro contato realizado (ligação ou WhatsApp respondido).",prox:2,
-  saidas:[2],erros:["Deixar lead em Sem contato por mais de 24 horas."]},
- {bp:["Faça uma conversa, não um interrogatório: pergunte e anote as respostas na hora.", "Confirme o setor e o uso da máquina antes de falar de modelo ou preço.", "Fornecedor, curioso ou pós-venda: desqualifique logo, com a justificativa.", "Antes de encerrar o contato, deixe a próxima tarefa agendada com data."],id:2,n:"Em qualificação",tag:"Coletando dados",prazo:"3 dias",curto:"Primeiro contato feito, coletando dados básicos.",
-  que:"Já existe conversa; o vendedor está coletando os dados básicos.",
-  fazer:["Conversar e anotar no CRM as respostas das perguntas básicas de qualificação.","Confirmar se o cliente tem uma necessidade real de máquina (quer máquina, para quê).","Se não é cliente potencial (fornecedor, curioso, pós-venda), mover para Desqualificado, sempre com a justificativa."],
+  avanca:"Assim que houver a tentativa de contato (ligação ou WhatsApp), mesmo que o cliente não tenha respondido.",prox:2,
+  saidas:[2],erros:["Deixar lead em Sem contato por mais de 2 horas úteis."]},
+ {bp:["Faça uma conversa, não um interrogatório: pergunte e anote as respostas na hora.", "Confirme o setor e o uso da máquina antes de falar de modelo ou preço.", "Fornecedor, curioso ou pós-venda: desqualifique logo, com a justificativa.", "Antes de encerrar o contato, deixe a próxima tarefa agendada com data."],id:2,n:"Em qualificação",tag:"Coletando dados",prazo:"3 dias",nota:"Tentativas de contato a cada 4 horas",curto:"Contato tentado, buscando a conversa e coletando dados básicos.",
+  que:"O primeiro contato já foi tentado. O vendedor busca a conversa com o cliente e coleta os dados básicos. São 3 dias, com tentativas de contato a cada 4 horas.",
+  fazer:["Enquanto o cliente não responder, tentar contato a cada 4 horas, alternando ligação e WhatsApp, e registrar cada tentativa no CRM.","Conversar e anotar no CRM as respostas das perguntas básicas de qualificação.","Confirmar se o cliente tem uma necessidade real de máquina (quer máquina, para quê).","Se não é cliente potencial (fornecedor, curioso, pós-venda), mover para Desqualificado, sempre com a justificativa."],
   campos:["Nome do contato","Telefone","Setor de atuação","Fonte do lead"],camposTxt:"Setor: marcenaria, comunicação visual, gráfica ou outro.",
   avanca:"Os 4 campos estão preenchidos e o cliente confirmou que tem uma necessidade real de máquina (sabe para que vai usar).",prox:3,
   saidas:[3,7,8],saidaTxt:"Daqui o negócio só pode ir para Em andamento, Interesse futuro ou Desqualificado.",perg:"q",erros:[]},
@@ -229,15 +231,15 @@ const PQ=["Qual o nome da empresa e o seu nome?","Em qual setor você trabalha? 
 const PA=["Hoje você corta como? (manual, seccionadora, terceiriza)","Qual o volume de trabalho por mês? (chapas ou projetos)","Quais materiais e tamanhos de chapa usa? (MDF, ACM, acrílico)","Precisa de trocador automático de ferramentas? Quantas ferramentas?","Tem espaço e energia elétrica adequados para a máquina?","Como pretende pagar? (à vista, financiamento, cartão BNDES)","Para quando precisa da máquina funcionando?","Quem mais participa da decisão de compra?"];
 const QUENTE=["Já sabe o tamanho da máquina","Tem prazo definido","Já pesquisou preço","Pediu financiamento"];
 const REGRAS=[["Atualize o CRM no mesmo dia.","Toda ligação, mensagem ou proposta vira anotação no negócio."],["Todo negócio aberto tem uma próxima tarefa com data.","Negócio sem tarefa é negócio esquecido."],["Não pule etapas.","Se o cliente já chegou pedindo proposta, passe por Em qualificação e Em andamento preenchendo os campos, mesmo que no mesmo dia."],["Respeite os prazos máximos.","Negócio parado além do prazo da etapa deve ser retomado ou movido para Interesse futuro ou Desqualificado."],["Ao desqualificar, a justificativa é obrigatória.","Isso mostra onde o funil precisa melhorar."]];
-const ERROS=["Mover para Proposta enviada sem preencher produto/valor e e-mail.","Deixar lead em Sem contato por mais de 24 horas.","Usar Interesse futuro para cliente que simplesmente não responde (esse vai para Desqualificado, com a justificativa Sem retorno).","Mover para Desqualificado sem preencher a justificativa.","Marcar como vendida antes do pedido assinado e do pagamento/financiamento confirmado."];
+const ERROS=["Mover para Proposta enviada sem preencher produto/valor e e-mail.","Deixar lead em Sem contato por mais de 2 horas úteis.","Usar Interesse futuro para cliente que simplesmente não responde (esse vai para Desqualificado, com a justificativa Sem retorno).","Mover para Desqualificado sem preencher a justificativa.","Marcar como vendida antes do pedido assinado e do pagamento/financiamento confirmado."];
 const QZ=[
- {q:"O cliente respondeu o WhatsApp pela primeira vez. Para qual etapa o negócio vai?",o:["Em andamento","Em qualificação","Proposta enviada"],c:1,e:"Sem contato passa para Em qualificação quando o cliente atendeu ou respondeu a mensagem."},
+ {q:"Você ligou para um lead novo e ele não atendeu. Para qual etapa o negócio vai?",o:["Continua em Sem contato","Em qualificação","Desqualificado"],c:1,e:"Sem contato passa para Em qualificação assim que há a tentativa de contato, mesmo sem resposta. Lá, as tentativas seguem a cada 4 horas."},
  {q:"Quais campos precisam estar preenchidos para sair de Em qualificação?",o:["Nome, telefone, setor de atuação e fonte do lead","Produto, valor e e-mail","Forma de pagamento e previsão de fechamento"],c:0,e:"Os 4 campos da qualificação, mais a necessidade confirmada (quer máquina, para quê)."},
  {q:"De Em qualificação, para quais etapas o negócio pode ir?",o:["Qualquer etapa do funil","Proposta enviada ou Em fechamento","Em andamento, Interesse futuro ou Desqualificado"],c:2,e:"São as únicas saídas permitidas de Em qualificação."},
  {q:"O cliente parou de responder. Qual é o destino correto?",o:["Interesse futuro","Desqualificado com a justificativa Sem retorno, após 6 tentativas em 15 dias","Deixar parado na etapa atual"],c:1,e:"Interesse futuro não é para quem não responde. Antes, envie a mensagem de encerramento."},
  {q:"Quando o negócio pode ser marcado como Máquina vendida?",o:["Quando o cliente aceita a proposta","Quando o contrato é enviado","Com pedido assinado e entrada paga ou financiamento aprovado"],c:2,e:"Marcar como vendida antes disso é um dos erros comuns."},
  {q:"O cliente já chegou pedindo proposta. O que fazer?",o:["Passar por Em qualificação e Em andamento preenchendo os campos, mesmo que no mesmo dia","Ir direto para Proposta enviada","Criar o negócio já em Em fechamento"],c:0,e:"Regra geral: não pule etapas."},
- {q:"Qual o prazo máximo sugerido para Em fechamento?",o:["3 dias","7 dias","15 dias"],c:2,e:"Em qualificação: 3 dias. Em andamento e Proposta enviada: 7 dias. Em fechamento: 15 dias."}
+ {q:"Qual o prazo máximo sugerido para Em fechamento?",o:["3 dias","7 dias","15 dias"],c:2,e:"Sem contato: 2 horas úteis. Em qualificação: 3 dias. Em andamento e Proposta enviada: 7 dias. Em fechamento: 15 dias."}
 ];
 const $=s=>document.querySelector(s);
 const app=$("#app");
@@ -249,10 +251,10 @@ function home(){
  const card=s=>`<button class="col${s.exit?" exit":""}${s.win?" win":""}" data-go="${sid(s.id)}" aria-label="Abrir material da etapa ${s.id}, ${s.n}">
   <div class="colh"><h3>${s.n}</h3><span class="num">${s.id}</span></div>
   <div class="colb"><div class="dcard"><small><i></i>${s.tag}</small>${s.curto}</div>
-  <div class="dcard"><small><i></i>Prazo máximo</small><b>${s.prazo}</b></div>
+  <div class="dcard"><small><i></i>Prazo máximo</small><b>${s.prazo}</b>${s.nota?`<br>${s.nota}`:""}</div>
   <div class="dcard go"><small><i></i>Para avançar</small>${s.avanca.length>110?s.avanca.slice(0,s.avanca.lastIndexOf(" ",105))+"…":s.avanca}</div></div>
   <span class="colf">Abrir material <span aria-hidden="true">→</span></span></button>`;
- const rows=S.map(s=>`<tr><td><a href="#${sid(s.id)}">${s.id}. ${s.n}</a></td><td>${s.campos.length?s.campos.join(", "):s.camposTxt}</td><td>${s.avanca}</td><td class="t">${s.prazo}</td></tr>`).join("");
+ const rows=S.map(s=>`<tr><td><a href="#${sid(s.id)}">${s.id}. ${s.n}</a></td><td>${s.campos.length?s.campos.join(", "):s.camposTxt}</td><td>${s.avanca}</td><td><span class="t">${s.prazo}</span>${s.nota?`<br>${s.nota.toLowerCase().replace("tentativas","com tentativas")}`:""}</td></tr>`).join("");
  return `<section class="hero"><div class="wrap"><div><h1>Método de Vendas: o Funil Padrão</h1><p>Todo negócio do Funil Padrão percorre 8 etapas e só avança quando cumpre o critério da etapa atual. Clique em uma coluna do quadro para abrir o material da etapa.</p></div>
  <div class="gold"><b>Regra de ouro</b>A etapa mostra o que já aconteceu com o cliente, não o que você espera que aconteça. Se o critério não foi cumprido, o negócio fica onde está.</div></div></section>
  <section class="boardband"><div class="wrap"><div class="boardhead"><h2>O quadro do funil</h2><p>6 etapas principais e 2 saídas, como no CRM</p></div>
@@ -274,17 +276,17 @@ function stage(i){
  if(s.sinais)extra+=`<div class="pan"><h2>Sinais de Interesse futuro</h2><div class="fields">${s.sinais.map(x=>`<span>${x}</span>`).join("")}</div></div>`;
  if(i===8)extra+=`<div class="pan"><h2>Justificativas aceitas (escolha uma)</h2><div class="tbl"><table class="stack"><thead><tr><th>Justificativa</th><th>Quando usar</th></tr></thead><tbody>${JUST.map(j=>`<tr><td><b>${j[0]}</b></td><td>${j[1]}</td></tr>`).join("")}</tbody></table></div></div>`;
  const er=s.erros.length?`<div class="pan warn"><h2>Erro comum nesta etapa</h2><ul class="chk">${li(s.erros)}</ul></div>`:"";
- const prev=i>1?`<a class="btn" href="#${sid(i-1)}">← ${i-1}. ${st(i-1).n}</a>`:`<a class="btn" href="#inicio">← Voltar ao quadro</a>`;
+ const prev=i>1?`<a class="btn" href="#${sid(i-1)}">← ${i-1}. ${st(i-1).n}</a>`:"<span></span>";
  const next=i<8?`<a class="btn pri" href="#${sid(i+1)}">${i+1}. ${st(i+1).n} →</a>`:`<a class="btn pri" href="#teste">Fazer o teste rápido →</a>`;
- return `<section class="shero"><div class="wrap"><nav class="steps" aria-label="Etapas do funil">${steps}</nav>
+ return `<section class="shero"><div class="wrap"><a class="back" href="#inicio"><span aria-hidden="true">←</span> Voltar ao quadro</a><nav class="steps" aria-label="Etapas do funil">${steps}</nav>
  <div class="shead"><div class="big" aria-hidden="true">${i}</div><div><h1>${s.n}</h1><p>${s.que}</p></div>
- <div class="chips"><div class="chip y"><small>Prazo máximo sugerido</small><b>${s.prazo}</b></div><div class="chip"><small>${s.exit?"Etapa de saída":s.win?"Fim do caminho":"Caminho principal"}</small><b>${s.exit?"Fora do fluxo principal":"Etapa "+i+" de 6"}</b></div></div></div></div></section>
+ <div class="chips"><div class="chip y"><small>Prazo máximo sugerido</small><b>${s.prazo}</b>${s.nota?`<small style="color:#0b3d24;margin-top:2px">${s.nota}</small>`:""}</div><div class="chip"><small>${s.exit?"Etapa de saída":s.win?"Fim do caminho":"Caminho principal"}</small><b>${s.exit?"Fora do fluxo principal":"Etapa "+i+" de 6"}</b></div></div></div></div></section>
  <section class="sbody"><div class="wrap"><div class="grid2"><div>
  ${s.regra?`<div class="pan adv"><h2>Regra de entrada</h2><p>${s.regra}</p></div>`:""}
  <div class="pan"><h2>O que fazer</h2><ul class="chk">${li(s.fazer)}</ul></div><div class="pan bp"><h2>Boas práticas</h2><ul class="chk">${li(s.bp)}</ul></div>${extra}</div>
  <div><div class="pan adv"><h2>${s.exit||s.win?"Critério":"Passa para a próxima etapa quando"}</h2><p>${s.avanca}</p></div>
  <div class="pan"><h2>Obrigatório preencher no CRM</h2>${s.campos.length?`<div class="fields">${s.campos.map(c=>`<span>${c}</span>`).join("")}</div>`:""}${s.camposTxt?`<p class="note">${s.camposTxt}</p>`:""}</div>
- ${ex}${er}</div></div><div class="pager">${prev}${next}</div></div></section>`;
+ ${ex}${er}</div></div><div class="pager">${prev}<a class="btn" href="#inicio">Voltar ao quadro</a>${next}</div></div></section>`;
 }
 
 function perguntas(){
